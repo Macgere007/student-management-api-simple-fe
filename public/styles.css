@@ -1,0 +1,69 @@
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --accent:#2b6cb0;
+  --danger:#e53e3e;
+  --muted:#666;
+  --radius:8px;
+  --shadow: 0 1px 4px rgba(17,24,39,0.06);
+  font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", Arial;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:24px;
+  background:var(--bg);
+  color:#111827;
+}
+.container{
+  max-width:980px;
+  margin:0 auto;
+}
+h1{margin:0 0 12px}
+h2{margin:8px 0}
+
+.form-section, .list-section{
+  background:var(--card);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+
+.row{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+  align-items:center;
+}
+.row label{width:100px; font-weight:600}
+.row input{
+  flex:1;
+  padding:8px 10px;
+  border:1px solid #e6e9ef;
+  border-radius:6px;
+}
+
+.actions{display:flex; gap:8px; align-items:center}
+button{
+  padding:8px 12px;
+  border-radius:6px;
+  border:0;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+}
+button.small{padding:6px 8px; font-size:13px}
+button.secondary{background:#edf2f7; color:#111}
+button.danger{background:var(--danger)}
+button.small.danger{padding:6px 8px; margin-left:8px}
+
+table{width:100%; border-collapse:collapse}
+thead th{ text-align:left; font-size:13px; color:var(--muted); padding:8px 0}
+tbody td{padding:10px 0; border-top:1px solid #f1f5f9}
+
+.message{margin-top:8px; min-height:20px}
+.message.error{color:var(--danger)}
+.message.info{color:var(--accent)}
+
+.muted{color:var(--muted); padding:8px 0}

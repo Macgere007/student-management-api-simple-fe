@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Management</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Student Management</h1>
+
+    <section class="form-section">
+      <h2 id="form-title">Create Student</h2>
+      <form id="student-form">
+        <input type="hidden" id="student-id" />
+        <div class="row">
+          <label>First name</label>
+          <input id="firstName" required />
+        </div>
+        <div class="row">
+          <label>Last name</label>
+          <input id="lastName" required />
+        </div>
+        <div class="row">
+          <label>Email</label>
+          <input id="email" type="email" required />
+        </div>
+        <div class="row">
+          <label>Age</label>
+          <input id="age" type="number" min="0" />
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Create</button>
+          <button type="button" id="cancel-btn" class="secondary">Cancel</button>
+        </div>
+      </form>
+      <div id="msg" class="message" aria-live="polite"></div>
+    </section>
+
+    <section class="list-section">
+      <h2>Students</h2>
+      <table id="students-table">
+        <thead>
+          <tr><th>First</th><th>Last</th><th>Email</th><th>Age</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="students-body">
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+      <div id="empty" class="muted">No students yet.</div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
