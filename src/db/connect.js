@@ -1,27 +1,16 @@
-// DB connect helper. If MONGODB_URI is provided, attempts to connect to MongoDB using mongoose.
-// If not provided, it will log and skip connection (the controllers will use an in-memory fallback).
+const mysql = require('mysql2');
 
-const mongoose = require('mongoose');
+// Create a connection pool
+const db = mysql.createPool({
+  host: 'localhost',
+  user: 'root',      // Default XAMPP user
+  password: '',      // Default XAMPP password is empty
+  database: 'student_management'
+});
 
-module.exports = async function connectDB() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) {
-    console.log('MONGODB_URI not set — running with in-memory store. Set MONGODB_URI to enable MongoDB.');
-    return;
-  }
+// Convert pool to promise-based to use async/await like Mongoose
+const promiseDb = db.promise();
 
-  try {
-    await mongoose.connect(uri, {
-      // useNewUrlParser, useUnifiedTopology not required in latest mongoose versions,
-      // but left as comments in case you use older versions.
-      // useNewUrlParser: true,
-      // useUnifiedTopology: true,
-    });
-    console.log('Connected to MongoDB');
-  } catch (err) {
-    console.error('MongoDB connection error:', err);
-    // Do not exit — fall back to in-memory mode if desired.
-    // If you prefer to fail hard, uncomment the following line:
-    // process.exit(1);
-  }
-};
+console.log('MySQL Connected');
+
+module.exports = promiseDb;

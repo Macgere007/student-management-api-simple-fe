@@ -35,7 +35,7 @@ function renderStudents() {
     return;
   }
   emptyEl.style.display = 'none';
-
+  
   students.forEach((s) => {
     const tr = document.createElement('tr');
 
@@ -56,6 +56,7 @@ function renderStudents() {
     tr.appendChild(tdAge);
 
     const tdActions = document.createElement('td');
+    
     const editBtn = document.createElement('button');
     editBtn.textContent = 'Edit';
     editBtn.className = 'small';
@@ -74,7 +75,9 @@ function renderStudents() {
 }
 
 function populateFormForEdit(student) {
-  idInput.value = student._id || student.id || '';
+  // [FIX] Removed student._id fallback. MySQL strictly uses student.id
+  idInput.value = student.id || '';
+  
   firstNameInput.value = student.firstName || '';
   lastNameInput.value = student.lastName || '';
   emailInput.value = student.email || '';
@@ -105,7 +108,9 @@ function showMessage(text, type = 'info') {
 }
 
 async function deleteStudent(student) {
-  const id = student._id || student.id;
+  // [FIX] Removed student._id fallback. MySQL strictly uses student.id
+  const id = student.id;
+
   if (!id) return showMessage('Missing id', 'error');
   if (!confirm(`Delete ${student.firstName} ${student.lastName}?`)) return;
 

@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+
+// Your controller file must be EXACTLY named studentController.js
 const controller = require('../controllers/studentController');
 
 // GET /api/students
